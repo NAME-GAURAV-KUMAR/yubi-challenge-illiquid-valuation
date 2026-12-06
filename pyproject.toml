@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools==75.8.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yubi-illiquid-valuation"
+version = "1.0.0"
+description = "Illiquid Fixed-Income Valuation & Mondrian Conformal Uncertainty Calibration Engine"
+readme = "README.md"
+authors = [{ name = "Gaurav Kumar" }]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy==2.5.3",
+    "pandas==3.0.6",
+    "scikit-learn==1.9.1",
+    "scipy==1.18.1",
+]
+
+[project.scripts]
+yubi-valuate = "src.valuation_engine.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
